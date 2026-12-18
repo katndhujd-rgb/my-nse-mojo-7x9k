@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Big Money & Inflow</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topbar">
+  <div>
+    <h1><a href="index.html">←</a> 🏦 Big Money Flow</h1>
+    <div class="upd" id="upd">Loading...</div>
+  </div>
+  <button class="btn" onclick="init(true)">↻ Refresh</button>
+</div>
+
+<div class="box" id="sec-money"></div>
+<div class="box" id="stk-money"></div>
+
+<div id="nav"></div>
+<script src="common.js"></script>
+<script>
+document.getElementById('nav').innerHTML = navBar('money');
+async function init(force=false){
+  const d = await fetchScan(force);
+  const liq = d.liquidity || [];
+  document.getElementById('sec-money').innerHTML = `<div class="box-hdr"><span>Bade Logon Ka Paisa (Sector Turnover)</span><span>₹ Cr</span></div>` +
+    liq.slice(0, 10).map(l => `
+      <div class="row" style="cursor:default">
+        <div>
+          <div class="sym">${l.sector}</div>
+          <div class="sub">Avg Move: <span class="${l.avg_chg>=0?'up':'dn'}">${l.avg_chg>=0?'+':''}${l.avg_chg}%</span></div>
+        </div>
+        <div style="font-weight:800;color:var(--b)">₹${l.turnover_cr} Cr</div>
+      </div>`).join('');
+
+  const big = (d.all_stocks || []).filter(s => s.smart_money !== 'NEUTRAL' || s.rvol >= 1.35)
+    .sort((a,b) => b.rvol - a.rvol).slice(0, 25);
+  document.getElementById('stk-money').innerHTML = `<div class="box-hdr"><span>High Volume / Institutional Footprint</span><span class="pill p-b">${big.length}</span></div>` +
+    (big.length ? big.map(x => `
+      <div class="row" onclick="openStockModal('${x.name}')">
+        <div>
+          <div class="sym">${x.name} ${stockBadgeHtml(x)}</div>
+          <div class="sub">${x.sector} · Vol <b>${x.rvol}x</b> · ₹${x.turnover_cr} Cr</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-weight:800">₹${x.price}</div>
+          <div class="pill ${x.chg>=0?'p-g':'p-r'}">${x.chg>=0?'+':''}${x.chg.toFixed(2)}%</div>
+        </div>
+      </div>`).join('') : '<div class="row">Abhi koi 1.35x+ volume spike nahi hai.</div>');
+}
+init();
+</script>
+</body>
+</html>

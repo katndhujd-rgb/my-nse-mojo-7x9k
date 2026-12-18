@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1–2 Day Swing / BTST</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topbar">
+  <div>
+    <h1><a href="index.html">←</a> 📈 1–2 Day Swing</h1>
+    <div class="upd" id="upd">Loading...</div>
+  </div>
+  <button class="btn" onclick="init(true)">↻ Refresh</button>
+</div>
+
+<div class="card" style="background:#eff6ff;border-color:#bfdbfe">
+  <div style="font-weight:800;font-size:12px;color:var(--b)">1–2 Din Hold (BTST / Swing) Strategy</div>
+  <div style="font-size:11px;color:#1e3a8a;margin-top:3px">5-Day positive trend + VWAP ke upar close + High Volume. Reference Target: +4% se +7.5% · Strict SL: -2.5%.</div>
+</div>
+
+<input id="q" class="search" oninput="render()" placeholder="🔍 Search swing stock...">
+<div class="box" id="list"></div>
+
+<div id="nav"></div>
+<script src="common.js"></script>
+<script>
+document.getElementById('nav').innerHTML = navBar('swing');
+async function init(force=false){
+  await fetchScan(force);
+  render();
+}
+function render(){
+  if (!DATA) return;
+  const q = (document.getElementById('q').value || '').trim().toLowerCase();
+  let arr = DATA.swing_stocks || [];
+  if (q) arr = arr.filter(x => x.name.toLowerCase().includes(q) || x.sector.toLowerCase().includes(q));
+  document.getElementById('list').innerHTML = `<div class="box-hdr"><span>Top Swing / BTST Picks</span><span class="pill p-b">${arr.length}</span></div>` +
+    (arr.length ? arr.map(x => `
+      <div class="row" onclick="openStockModal('${x.name}','SWING')">
+        <div>
+          <div class="sym">${x.name} <span class="pill p-b">Score ${x.swing_score}</span> ${stockBadgeHtml(x)}</div>
+          <div class="sub">${x.sector} · 5D: ${x.chg_5d>=0?'+':''}${x.chg_5d}% · Vol ${x.rvol}x</div>
+          <div class="sub">SL: <b class="dn">₹${x.swing_sl}</b> · T1: <b class="up">₹${x.swing_t1}</b> · T2: <b class="up">₹${x.swing_t2}</b></div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-weight:800">₹${x.price}</div>
+          <div class="pill p-g" style="margin-top:2px">+${x.chg.toFixed(2)}%</div>
+        </div>
+      </div>`).join('') : '<div class="row">Abhi koi strong 1–2D swing setup nahi mila.</div>');
+}
+init();
+</script>
+</body>
+</html>

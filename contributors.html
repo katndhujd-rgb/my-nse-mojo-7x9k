@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Index Contributors</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topbar">
+  <div>
+    <h1><a href="index.html">←</a> 📊 Index Contributors</h1>
+    <div class="upd" id="upd">Loading...</div>
+  </div>
+  <button class="btn" onclick="init(true)">↻ Refresh</button>
+</div>
+
+<div class="box" id="contrib-box"></div>
+
+<div id="nav"></div>
+<script src="common.js"></script>
+<script>
+document.getElementById('nav').innerHTML = navBar('home');
+async function init(force=false){
+  const d = await fetchScan(force);
+  const arr = d.index_contributors || [];
+  const pos = arr.filter(x => x.pts >= 0);
+  const neg = arr.filter(x => x.pts < 0).sort((a,b) => a.pts - b.pts);
+  const maxP = Math.max(1, ...arr.map(x => Math.abs(x.pts)));
+
+  const rows = Math.max(pos.length, neg.length);
+  let html = `<div class="box-hdr"><span>NIFTY 50 Heavyweight Impact</span><span>Pts (Est.)</span></div>`;
+  for (let i = 0; i < rows; i++) {
+    const p = pos[i], n = neg[i];
+    const pw = p ? Math.max(6, Math.round(Math.abs(p.pts)/maxP*100)) : 0;
+    const nw = n ? Math.max(6, Math.round(Math.abs(n.pts)/maxP*100)) : 0;
+    html += `<div class="row" style="cursor:default;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:8px 10px">
+      <div onclick="${p?`openStockModal('${p.name}','BULL')`:''}" style="display:flex;align-items:center;justify-content:space-between;gap:6px">
+        ${p ? `<span style="font-weight:800;font-size:11px">${p.name}</span><span class="up" style="font-weight:800;font-size:11px">+${p.pts}</span><div style="flex:1;height:8px;background:#e2e8f0;border-radius:4px;overflow:hidden"><div style="width:${pw}%;height:100%;background:var(--g)"></div></div>` : ''}
+      </div>
+      <div onclick="${n?`openStockModal('${n.name}','BEAR')`:''}" style="display:flex;align-items:center;justify-content:space-between;gap:6px">
+        ${n ? `<div style="flex:1;height:8px;background:#e2e8f0;border-radius:4px;overflow:hidden;display:flex;justify-content:flex-end"><div style="width:${nw}%;height:100%;background:var(--r)"></div></div><span class="dn" style="font-weight:800;font-size:11px">${n.pts}</span><span style="font-weight:800;font-size:11px">${n.name}</span>` : ''}
+      </div>
+    </div>`;
+  }
+  document.getElementById('contrib-box').innerHTML = html;
+}
+init();
+</script>
+</body>
+</html>

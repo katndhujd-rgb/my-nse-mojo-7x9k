@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sector Rotation</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topbar">
+  <div>
+    <h1><a href="index.html">←</a> 🔄 Sector Rotation</h1>
+    <div class="upd" id="upd">Loading...</div>
+  </div>
+  <button class="btn" onclick="init(true)">↻ Refresh</button>
+</div>
+
+<div class="chips">
+  <div class="chip on" onclick="setQ('ALL',this)">All Sectors</div>
+  <div class="chip" onclick="setQ('LEADING',this)">🟢 Leading</div>
+  <div class="chip" onclick="setQ('IMPROVING',this)">🔵 Improving</div>
+  <div class="chip" onclick="setQ('WEAKENING',this)">🟡 Weakening</div>
+  <div class="chip" onclick="setQ('LAGGING',this)">🔴 Lagging</div>
+</div>
+
+<div class="box" id="sec-list"></div>
+<div class="box" id="sec-stocks" style="display:none"></div>
+
+<div id="nav"></div>
+<script src="common.js"></script>
+<script>
+document.getElementById('nav').innerHTML = navBar('sectors');
+let QUAD = 'ALL';
+
+function setQ(q, el){
+  QUAD = q;
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
+  el.classList.add('on');
+  render();
+}
+
+function showSecStocks(sec){
+  const arr = (DATA.all_stocks||[]).filter(s => s.sector === sec);
+  const el = document.getElementById('sec-stocks');
+  el.style.display = 'block';
+  el.innerHTML = `<div class="box-hdr"><span>📦 ${sec} Stocks</span><span class="pill p-b">${arr.length}</span></div>` +
+    arr.map(x => `
+      <div class="row" onclick="openStockModal('${x.name}')">
+        <div>
+          <div class="sym">${x.name} ${stockBadgeHtml(x)}</div>
+          <div class="sub">VWAP ₹${x.vwap} · Vol ${x.rvol}x · ₹${x.turnover_cr}Cr</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-weight:800">₹${x.price}</div>
+          <div class="pill ${x.chg>=0?'p-g':'p-r'}">${x.chg>=0?'+':''}${x.chg.toFixed(2)}%</div>
+        </div>
+      </div>`).join('');
+  el.scrollIntoView({behavior:'smooth'});
+}
+
+async function init(force=false){
+  await fetchScan(force);
+  render();
+}
+
+function render(){
+  if (!DATA) return;
+  let arr = DATA.sector_rotation || [];
+  if (QUAD !== 'ALL') arr = arr.filter(x => x.quad === QUAD);
+  const qBadge = q => q==='LEADING'?'p-g':(q==='IMPROVING'?'p-b':(q==='WEAKENING'?'p-y':'p-r'));
+  document.getElementById('sec-list').innerHTML = `<div class="box-hdr"><span>Tap any sector to see its stocks</span><span>1D vs 5D</span></div>` +
+    arr.map(s => `
+      <div class="row" onclick="showSecStocks('${s.sector}')">
+        <div>
+          <div class="sym">${s.sector} <span class="pill ${qBadge(s.quad)}">${s.quad}</span></div>
+          <div class="sub">5D Avg: ${s.avg_5d>=0?'+':''}${s.avg_5d}% · Turnover ₹${s.turnover_cr} Cr</div>
+        </div>
+        <div class="pill ${s.avg_chg>=0?'p-g':'p-r'}" style="font-size:12px">${s.avg_chg>=0?'+':''}${s.avg_chg}%</div>
+      </div>`).join('');
+}
+init();
+</script>
+</body>
+</html>

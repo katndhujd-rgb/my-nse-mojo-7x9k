@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My StockMojo — All Trading Tools</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topbar">
+  <div>
+    <h1>⚡ All Trading Tools</h1>
+    <div class="upd" id="upd">Loading NSE...</div>
+  </div>
+  <button class="btn" onclick="init(true)">↻ Refresh</button>
+</div>
+
+<div class="card" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center">
+  <div style="background:#f8fafc;border-radius:8px;padding:8px;border:1px solid var(--border)">
+    <div style="font-size:10px;color:var(--m);font-weight:700">MARKET MOOD</div>
+    <div id="m-bias" style="font-size:12px;font-weight:800;margin-top:2px">--</div>
+  </div>
+  <div style="background:#f8fafc;border-radius:8px;padding:8px;border:1px solid var(--border)">
+    <div style="font-size:10px;color:var(--m);font-weight:700">TEZI SECTOR</div>
+    <div id="m-sec" class="up" style="font-size:12px;font-weight:800;margin-top:2px">--</div>
+  </div>
+  <div style="background:#f8fafc;border-radius:8px;padding:8px;border:1px solid var(--border)">
+    <div style="font-size:10px;color:var(--m);font-weight:700">BIG MONEY</div>
+    <div id="m-money" style="font-size:12px;font-weight:800;color:var(--b);margin-top:2px">--</div>
+  </div>
+</div>
+
+<a href="booster.html" class="tool-card">
+  <div>
+    <div class="tool-title">⚡ Intraday Booster &amp; SL Hunt</div>
+    <div class="tool-desc">Market Sentiment, Sector Bars, Gainers/Inflow &amp; Stop-Loss Hunt setups</div>
+  </div>
+  <span class="pill p-g" id="cnt-hunt">LIVE</span>
+</a>
+
+<a href="sectors.html" class="tool-card">
+  <div>
+    <div class="tool-title">🔄 Sector Rotation <span class="pill p-g">NEW</span></div>
+    <div class="tool-desc">Kis sector mein tezi aa rahi hai (Leading / Improving / Lagging)</div>
+  </div>
+  <span class="pill p-b" id="cnt-sec">20</span>
+</a>
+
+<a href="swing.html" class="tool-card">
+  <div>
+    <div class="tool-title">📈 1–2 Day Swing / BTST</div>
+    <div class="tool-desc">1–2 din hold karne ke liye strong trend + high volume stocks (+4%–7.5%)</div>
+  </div>
+  <span class="pill p-b" id="cnt-swing">TOP</span>
+</a>
+
+<a href="bigmoney.html" class="tool-card">
+  <div>
+    <div class="tool-title">🏦 Big Money &amp; Inflow</div>
+    <div class="tool-desc">Bade players ka paisa kidhar ja raha hai (Turnover + Volume Spike)</div>
+  </div>
+  <span class="pill p-y">FLOW</span>
+</a>
+
+<a href="contributors.html" class="tool-card">
+  <div>
+    <div class="tool-title">📊 Index Contributors <span class="pill p-g">NEW</span></div>
+    <div class="tool-desc">NIFTY 50 ko kaun se heavyweights upar ya neeche kheench rahe hain</div>
+  </div>
+  <span class="pill p-b">NIFTY</span>
+</a>
+
+<div style="font-size:10px;color:var(--m);text-align:center;margin-top:8px">Private Educational Scanner · Not SEBI Advice</div>
+<div id="nav"></div>
+<script src="common.js"></script>
+<script>
+document.getElementById('nav').innerHTML = navBar('home');
+async function init(force=false){
+  const d = await fetchScan(force);
+  const ms = d.market_summary || {};
+  const b = document.getElementById('m-bias');
+  b.textContent = ms.bias || '--';
+  b.className = (ms.bias||'').includes('BULLISH') ? 'up' : ((ms.bias||'').includes('BEARISH') ? 'dn' : '');
+  document.getElementById('m-sec').textContent = (ms.top_sector||'--') + ' ' + (ms.top_sector_chg>=0?'+':'') + (ms.top_sector_chg||0) + '%';
+  document.getElementById('m-money').textContent = (ms.big_money_sector||'--') + ' ₹' + Math.round(ms.big_money_cr||0) + 'Cr';
+  document.getElementById('cnt-hunt').textContent = (d.sl_hunt_stocks||[]).length + ' SL Hunt';
+  document.getElementById('cnt-sec').textContent = (d.sector_rotation||[]).length + ' Sectors';
+  document.getElementById('cnt-swing').textContent = (d.swing_stocks||[]).length + ' Picks';
+}
+init();
+</script>
+</body>
+</html>

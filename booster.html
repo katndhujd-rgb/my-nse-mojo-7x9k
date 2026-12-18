@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intraday Booster & SL Hunt</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topbar">
+  <div>
+    <h1><a href="index.html">←</a> ⚡ Intraday Booster</h1>
+    <div class="upd" id="upd">Loading...</div>
+  </div>
+  <button class="btn" onclick="init(true)">↻ Refresh</button>
+</div>
+
+<div class="card">
+  <div class="sent-row">
+    <span>Market Sentiment</span>
+    <span><span class="up" id="b-pct">--%</span> vs <span class="dn" id="r-pct">--%</span></span>
+  </div>
+  <div class="sent-bar"><div class="sent-fill" id="bfill" style="width:50%"></div></div>
+</div>
+
+<div class="card">
+  <div style="font-weight:800;font-size:12px;margin-bottom:4px">🔵 SECTOR (Tap bar to filter)</div>
+  <div class="sec-chart" id="sec-chart"></div>
+</div>
+
+<div class="chips">
+  <div class="chip on" onclick="setMode('hunt',this)">🎯 SL Hunt (<span id="n-hunt">0</span>)</div>
+  <div class="chip" onclick="setMode('gain',this)">📈 Gainers / Inflow</div>
+  <div class="chip" onclick="setMode('lose',this)">📉 Losers / Outflow</div>
+  <div class="chip" onclick="setMode('all',this)">📋 All (<span id="n-all">0</span>)</div>
+</div>
+
+<input id="q" class="search" oninput="render()" placeholder="🔍 Search stock or sector...">
+<div class="box" id="list"></div>
+
+<div id="nav"></div>
+<script src="common.js"></script>
+<script>
+document.getElementById('nav').innerHTML = navBar('booster');
+let MODE = 'hunt', SEC_FILTER = '';
+
+function setMode(m, el){
+  MODE = m; SEC_FILTER = '';
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
+  el.classList.add('on');
+  render();
+}
+
+function filterSec(sec){
+  SEC_FILTER = (SEC_FILTER === sec) ? '' : sec;
+  MODE = 'all';
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
+  document.querySelectorAll('.chip')[3].classList.add('on');
+  render();
+}
+
+async function init(force=false){
+  const d = await fetchScan(force);
+  const bp = d.breadth_pct || 50;
+  document.getElementById('b-pct').textContent = bp + '%';
+  document.getElementById('r-pct').textContent = (100 - bp) + '%';
+  document.getElementById('bfill').style.width = bp + '%';
+  document.getElementById('n-hunt').textContent = (d.sl_hunt_stocks||[]).length;
+  document.getElementById('n-all').textContent = (d.all_stocks||[]).length;
+
+  const secs = (d.sector_rotation || []);
+  const maxAbs = Math.max(1, ...secs.map(s => Math.abs(s.avg_chg)));
+  document.getElementById('sec-chart').innerHTML = secs.map(s => {
+    const h = Math.max(8, Math.round((Math.abs(s.avg_chg) / maxAbs) * 78));
+    const col = s.avg_chg >= 0 ? 'var(--g)' : 'var(--r)';
+    return `<div class="sc-col" onclick="filterSec('${s.sector}')">
+      <div class="sc-val" style="color:${col}">${s.avg_chg>=0?'+':''}${s.avg_chg}%</div>
+      <div class="sc-bar" style="height:${h}px;background:${col}"></div>
+      <div class="sc-lbl">${s.sector.replace(' ','<br>')}</div>
+    </div>`;
+  }).join('');
+  render();
+}
+
+function render(){
+  if (!DATA) return;
+  const q = (document.getElementById('q').value || '').trim().toLowerCase();
+  let arr = MODE === 'hunt' ? (DATA.sl_hunt_stocks||[])
+    : (MODE === 'gain' ? (DATA.bull_stocks||[])
+    : (MODE === 'lose' ? (DATA.bear_stocks||[]) : (DATA.all_stocks||[])));
+
+  if (SEC_FILTER) arr = arr.filter(x => x.sector === SEC_FILTER);
+  if (q) arr = arr.filter(x => x.name.toLowerCase().includes(q) || x.sector.toLowerCase().includes(q) || (x.full_name||'').toLowerCase().includes(q));
+
+  const hdr = SEC_FILTER ? `Sector: ${SEC_FILTER} (${arr.length})` : (MODE === 'hunt' ? '🎯 SL Hunt (PDH/PDL Sweep)' : (MODE === 'gain' ? '📈 Gainers / Inflow' : (MODE === 'lose' ? '📉 Losers / Outflow' : '📋 All Stocks')));
+  document.getElementById('list').innerHTML = `<div class="box-hdr"><span>${hdr}</span><span class="pill p-b">${arr.length}</span></div>` +
+    (arr.length ? arr.map(x => `
+      <div class="row" onclick="openStockModal('${x.name}','${x.sl_hunt==='HUNT_SELL'?'BEAR':(x.sl_hunt==='HUNT_BUY'?'BULL':'AUTO')}')">
+        <div>
+          <div class="sym">${x.name} ${stockBadgeHtml(x)}</div>
+          <div class="sub">${x.sector} · VWAP ₹${x.vwap} · Vol ${x.rvol}x</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-weight:800">₹${x.price}</div>
+          <div class="pill ${x.chg>=0?'p-g':'p-r'}" style="margin-top:2px">${x.chg>=0?'+':''}${x.chg.toFixed(2)}%</div>
+        </div>
+      </div>`).join('') : '<div class="row">No matching stocks right now.</div>');
+}
+init();
+</script>
+</body>
+</html>
