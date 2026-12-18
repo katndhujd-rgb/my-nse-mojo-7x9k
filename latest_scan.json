@@ -1,5 +1,5 @@
 {
-  "updated_at": "18 Dec, 04:35:19 PM",
+  "updated_at": "18 Dec, 05:06:09 PM",
   "breadth_pct": 64,
   "market_summary": {
     "bias": "SIDEWAYS / MIXED",
@@ -1664,15 +1664,15 @@
       "low": 362.8,
       "pdh": 369.45,
       "pdl": 361.5,
-      "vwap": 369.73,
-      "above_vwap": true,
-      "rvol": 6.22,
+      "vwap": 369.78,
+      "above_vwap": false,
+      "rvol": 6.43,
       "turnover_cr": 81.2,
       "sl_hunt": null,
-      "smart_money": "INFLOW",
-      "bull_score": 66,
-      "bear_score": 15,
-      "swing_score": 53,
+      "smart_money": "NEUTRAL",
+      "bull_score": 41,
+      "bear_score": 40,
+      "swing_score": 33,
       "bull_sl": 366.79,
       "bull_t1": 374.19,
       "bull_t2": 377.15,
@@ -3309,7 +3309,7 @@
       "pdl": 29.35,
       "vwap": 29.33,
       "above_vwap": true,
-      "rvol": 1.87,
+      "rvol": 1.95,
       "turnover_cr": 24.9,
       "sl_hunt": "HUNT_SELL",
       "smart_money": "NEUTRAL",
@@ -4051,9 +4051,9 @@
       "low": 63.36,
       "pdh": 65.42,
       "pdl": 64.0,
-      "vwap": 63.73,
+      "vwap": 63.8,
       "above_vwap": false,
-      "rvol": 0.48,
+      "rvol": 0.51,
       "turnover_cr": 42.8,
       "sl_hunt": null,
       "smart_money": "NEUTRAL",
@@ -4206,15 +4206,15 @@
       "low": 1670.0,
       "pdh": 1752.0,
       "pdl": 1676.2,
-      "vwap": 1699.29,
+      "vwap": 1700.64,
       "above_vwap": true,
-      "rvol": 1.15,
+      "rvol": 1.27,
       "turnover_cr": 160.6,
       "sl_hunt": "HUNT_BUY",
       "smart_money": "NEUTRAL",
       "bull_score": 33,
       "bear_score": 33,
-      "swing_score": 40,
+      "swing_score": 55,
       "bull_sl": 1699.0,
       "bull_t1": 1733.25,
       "bull_t2": 1746.95,
@@ -4601,6 +4601,37 @@
       "ok": true
     },
     {
+      "name": "IOB",
+      "full_name": "Indian Overseas Bank",
+      "sector": "PSU BANK",
+      "price": 29.35,
+      "chg": -0.27,
+      "chg_5d": -6.23,
+      "high": 29.65,
+      "low": 29.1,
+      "pdh": 29.68,
+      "pdl": 29.35,
+      "vwap": 29.33,
+      "above_vwap": true,
+      "rvol": 1.95,
+      "turnover_cr": 24.9,
+      "sl_hunt": "HUNT_SELL",
+      "smart_money": "NEUTRAL",
+      "bull_score": 52,
+      "bear_score": 31,
+      "swing_score": 35,
+      "bull_sl": 29.12,
+      "bull_t1": 29.7,
+      "bull_t2": 29.93,
+      "bear_sl": 29.58,
+      "bear_t1": 29.01,
+      "bear_t2": 28.78,
+      "swing_sl": 28.62,
+      "swing_t1": 30.52,
+      "swing_t2": 31.55,
+      "ok": true
+    },
+    {
       "name": "SUNPHARMA",
       "full_name": "Sun Pharma",
       "sector": "PHARMA",
@@ -4629,37 +4660,6 @@
       "swing_sl": 2069.0,
       "swing_t1": 2257.63,
       "swing_t2": 2333.61,
-      "ok": true
-    },
-    {
-      "name": "IOB",
-      "full_name": "Indian Overseas Bank",
-      "sector": "PSU BANK",
-      "price": 29.35,
-      "chg": -0.27,
-      "chg_5d": -6.23,
-      "high": 29.65,
-      "low": 29.1,
-      "pdh": 29.68,
-      "pdl": 29.35,
-      "vwap": 29.33,
-      "above_vwap": true,
-      "rvol": 1.87,
-      "turnover_cr": 24.9,
-      "sl_hunt": "HUNT_SELL",
-      "smart_money": "NEUTRAL",
-      "bull_score": 52,
-      "bear_score": 31,
-      "swing_score": 35,
-      "bull_sl": 29.12,
-      "bull_t1": 29.7,
-      "bull_t2": 29.93,
-      "bear_sl": 29.58,
-      "bear_t1": 29.01,
-      "bear_t2": 28.78,
-      "swing_sl": 28.62,
-      "swing_t1": 30.52,
-      "swing_t2": 31.55,
       "ok": true
     },
     {
@@ -4849,6 +4849,37 @@
       "ok": true
     },
     {
+      "name": "PVRINOX",
+      "full_name": "PVR INOX",
+      "sector": "MEDIA",
+      "price": 1712.7,
+      "chg": -1.57,
+      "chg_5d": 1.38,
+      "high": 1755.0,
+      "low": 1670.0,
+      "pdh": 1752.0,
+      "pdl": 1676.2,
+      "vwap": 1700.64,
+      "above_vwap": true,
+      "rvol": 1.27,
+      "turnover_cr": 160.6,
+      "sl_hunt": "HUNT_BUY",
+      "smart_money": "NEUTRAL",
+      "bull_score": 33,
+      "bear_score": 33,
+      "swing_score": 55,
+      "bull_sl": 1699.0,
+      "bull_t1": 1733.25,
+      "bull_t2": 1746.95,
+      "bear_sl": 1726.4,
+      "bear_t1": 1692.15,
+      "bear_t2": 1678.45,
+      "swing_sl": 1669.88,
+      "swing_t1": 1781.21,
+      "swing_t2": 1841.15,
+      "ok": true
+    },
+    {
       "name": "ADANIGREEN",
       "full_name": "Adani Green",
       "sector": "ENERGY",
@@ -4970,37 +5001,6 @@
       "swing_sl": 143.14,
       "swing_t1": 154.65,
       "swing_t2": 159.85,
-      "ok": true
-    },
-    {
-      "name": "PVRINOX",
-      "full_name": "PVR INOX",
-      "sector": "MEDIA",
-      "price": 1712.7,
-      "chg": -1.57,
-      "chg_5d": 1.38,
-      "high": 1755.0,
-      "low": 1670.0,
-      "pdh": 1752.0,
-      "pdl": 1676.2,
-      "vwap": 1699.29,
-      "above_vwap": true,
-      "rvol": 1.15,
-      "turnover_cr": 160.6,
-      "sl_hunt": "HUNT_BUY",
-      "smart_money": "NEUTRAL",
-      "bull_score": 33,
-      "bear_score": 33,
-      "swing_score": 40,
-      "bull_sl": 1699.0,
-      "bull_t1": 1733.25,
-      "bull_t2": 1746.95,
-      "bear_sl": 1726.4,
-      "bear_t1": 1692.15,
-      "bear_t2": 1678.45,
-      "swing_sl": 1669.88,
-      "swing_t1": 1781.21,
-      "swing_t2": 1841.15,
       "ok": true
     },
     {
@@ -7128,9 +7128,9 @@
       "low": 63.36,
       "pdh": 65.42,
       "pdl": 64.0,
-      "vwap": 63.73,
+      "vwap": 63.8,
       "above_vwap": false,
-      "rvol": 0.48,
+      "rvol": 0.51,
       "turnover_cr": 42.8,
       "sl_hunt": null,
       "smart_money": "NEUTRAL",
@@ -7228,7 +7228,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -7246,7 +7246,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -7264,7 +7264,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -7282,7 +7282,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -7300,7 +7300,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -7318,7 +7318,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -7336,7 +7336,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -7354,7 +7354,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -7372,7 +7372,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -7390,7 +7390,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -7408,7 +7408,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -7426,7 +7426,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -7444,7 +7444,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -7462,7 +7462,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -7480,7 +7480,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -7498,7 +7498,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -7516,7 +7516,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -7534,7 +7534,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -7552,7 +7552,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -7570,7 +7570,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -7588,7 +7588,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -7606,7 +7606,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -7624,7 +7624,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -7642,7 +7642,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -7660,7 +7660,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -7678,7 +7678,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -7696,7 +7696,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -7714,7 +7714,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -7732,7 +7732,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -7750,7 +7750,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -7768,7 +7768,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -7786,7 +7786,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -7804,7 +7804,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -7822,7 +7822,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -7840,7 +7840,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -7858,7 +7858,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -7876,7 +7876,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -7894,7 +7894,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -7912,7 +7912,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -7930,7 +7930,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -7948,7 +7948,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -7966,7 +7966,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -7984,7 +7984,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -8002,7 +8002,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -8020,7 +8020,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -8038,7 +8038,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -8056,7 +8056,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -8074,7 +8074,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -8092,7 +8092,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     },
     {
       "date": "2026-12-18",
@@ -8110,7 +8110,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:35"
+      "updated_at": "17:06"
     }
   ]
 }
