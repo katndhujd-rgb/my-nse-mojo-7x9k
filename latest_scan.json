@@ -1,5 +1,5 @@
 {
-  "updated_at": "29 Dec, 04:15:57 PM",
+  "updated_at": "29 Dec, 11:50:08 PM",
   "breadth_pct": 37,
   "market_summary": {
     "bias": "BEARISH (Mandi)",
@@ -76,31 +76,31 @@
       "name": "SENSEX",
       "full_name": "SENSEX",
       "sector": "INDEX",
-      "price": 82181.98,
-      "chg": -0.41,
-      "chg_5d": -0.84,
+      "price": 81906.22,
+      "chg": -0.74,
+      "chg_5d": -1.17,
       "high": 82747.95,
       "low": 81795.52,
       "pdh": 82570.6,
       "pdl": 81865.27,
-      "vwap": 82181.98,
+      "vwap": 81906.22,
       "above_vwap": true,
       "rvol": 0.0,
       "turnover_cr": 0.0,
-      "sl_hunt": "HUNT_BUY",
+      "sl_hunt": null,
       "smart_money": "NEUTRAL",
-      "bull_score": 50,
-      "bear_score": 31,
-      "swing_score": 50,
+      "bull_score": 37,
+      "bear_score": 36,
+      "swing_score": 20,
       "bull_sl": 81795.52,
-      "bull_t1": 82761.67,
-      "bull_t2": 83148.13,
-      "bear_sl": 82747.95,
-      "bear_t1": 81333.02,
-      "bear_t2": 80767.05,
-      "swing_sl": 80127.43,
-      "swing_t1": 85469.26,
-      "swing_t2": 88345.63,
+      "bull_t1": 82397.66,
+      "bull_t2": 82725.28,
+      "bear_sl": 82561.47,
+      "bear_t1": 80923.35,
+      "bear_t2": 80268.1,
+      "swing_sl": 79858.56,
+      "swing_t1": 85182.47,
+      "swing_t2": 88049.19,
       "ok": true
     }
   ],
@@ -7476,7 +7476,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:15"
+      "updated_at": "23:50"
     },
     {
       "date": "2026-12-29",
@@ -7494,7 +7494,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:15"
+      "updated_at": "23:50"
     },
     {
       "date": "2026-12-29",
@@ -7512,7 +7512,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:15"
+      "updated_at": "23:50"
     },
     {
       "date": "2026-12-29",
@@ -7530,7 +7530,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:15"
+      "updated_at": "23:50"
     },
     {
       "date": "2026-12-29",
@@ -7548,7 +7548,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:15"
+      "updated_at": "23:50"
     },
     {
       "date": "2026-12-29",
@@ -7566,7 +7566,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:15"
+      "updated_at": "23:50"
     },
     {
       "date": "2026-12-29",
@@ -7584,7 +7584,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:15"
+      "updated_at": "23:50"
     },
     {
       "date": "2026-12-29",
@@ -7602,7 +7602,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:15"
+      "updated_at": "23:50"
     },
     {
       "date": "2026-12-29",
@@ -7620,7 +7620,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:15"
+      "updated_at": "23:50"
     },
     {
       "date": "2026-12-29",
@@ -7638,7 +7638,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:15"
+      "updated_at": "23:50"
     },
     {
       "date": "2026-12-29",
@@ -7656,7 +7656,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:15"
+      "updated_at": "23:50"
     },
     {
       "date": "2026-12-29",
@@ -7674,7 +7674,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:15"
+      "updated_at": "23:50"
     },
     {
       "date": "2026-12-29",
@@ -7692,7 +7692,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:15"
+      "updated_at": "23:50"
     },
     {
       "date": "2026-12-29",
@@ -7710,7 +7710,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:15"
+      "updated_at": "23:50"
     },
     {
       "date": "2026-12-29",
@@ -7728,7 +7728,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:15"
+      "updated_at": "23:50"
     },
     {
       "date": "2026-12-29",
@@ -7746,7 +7746,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:15"
+      "updated_at": "23:50"
     },
     {
       "date": "2026-12-29",
@@ -7764,7 +7764,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:15"
+      "updated_at": "23:50"
     },
     {
       "date": "2026-12-29",
@@ -7782,7 +7782,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:15"
+      "updated_at": "23:50"
     },
     {
       "date": "2026-12-29",
@@ -7800,7 +7800,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:15"
+      "updated_at": "23:50"
     },
     {
       "date": "2026-12-29",
@@ -7818,7 +7818,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:15"
+      "updated_at": "23:50"
     },
     {
       "date": "2026-12-29",
@@ -7836,7 +7836,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:15"
+      "updated_at": "23:50"
     },
     {
       "date": "2026-12-29",
@@ -7854,7 +7854,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:15"
+      "updated_at": "23:50"
     },
     {
       "date": "2026-12-29",
@@ -7872,7 +7872,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:15"
+      "updated_at": "23:50"
     },
     {
       "date": "2026-12-29",
@@ -7890,7 +7890,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:15"
+      "updated_at": "23:50"
     },
     {
       "date": "2026-12-29",
@@ -7908,7 +7908,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:15"
+      "updated_at": "23:50"
     },
     {
       "date": "2026-12-29",
@@ -7926,7 +7926,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:15"
+      "updated_at": "23:50"
     },
     {
       "date": "2026-12-29",
@@ -7944,7 +7944,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:15"
+      "updated_at": "23:50"
     },
     {
       "date": "2026-12-29",
@@ -7962,7 +7962,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:15"
+      "updated_at": "23:50"
     },
     {
       "date": "2026-12-29",
@@ -7980,7 +7980,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:15"
+      "updated_at": "23:50"
     },
     {
       "date": "2026-12-29",
@@ -7998,7 +7998,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:15"
+      "updated_at": "23:50"
     },
     {
       "date": "2026-12-29",
@@ -8016,7 +8016,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:15"
+      "updated_at": "23:50"
     },
     {
       "date": "2026-12-29",
@@ -8034,7 +8034,7 @@
       "ret_pct": 0.0,
       "max_ret_pct": 0.0,
       "outcome": "OPEN",
-      "updated_at": "16:15"
+      "updated_at": "23:50"
     },
     {
       "date": "2026-12-28",
